@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3020:3000"
+    volumes:
+      - .:/app          # ホストのカレントを /app にマウント
+      - /app/node_modules  # node_modules をコンテナ側で管理して衝突回避
+    environment:
+      - NODE_ENV=development
